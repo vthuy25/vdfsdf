@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Gallery Project</title>
+    <style>
+        /* --- General Reset & Base Styles --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        /* --- Mobile View (Default / Mobile First) --- */
+        /* Requirement: One column grid with 10px gap */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 10px;
+        }
+
+        figure {
+            margin: 0;
+            padding: 15px;
+            background-color: #ffffff;
+            border: 2px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            /* Smooth transition for hover effects or mode changes */
+            transition: all 0.3s ease; 
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        figcaption p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Set smooth scrolling by default */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- Tablet View --- */
+        /* Trigger at 772px */
+        @media screen and (min-width: 772px) {
+            .gallery {
+                /* Requirement: Two column grid */
+                grid-template-columns: 1fr 1fr;
+            }
+
+            figure {
+                /* Requirement: Set border radius on figures to create circular shape */
+                /* Note: To look truly circular, content often needs specific dimensions, 
+                   but strictly following the instruction to put radius on the figure: */
+                border-radius: 50%; 
+                
+                /* Aesthetic adjustments to make the text fit inside a circle better */
+                aspect-ratio: 1 / 1;
+                justify-content: center;
+                overflow: hidden; 
+            }
+
+            img {
+                /* Making image circular as well to fit the theme */
+                border-radius: 50%;
+                width: 150px;
+                height: 150px;
+            }
+
+            /* Requirement: Set the last figure to take up both columns */
+            figure:last-child {
+                grid-column: span 2;
+                
+                /* Resetting shape for the wide item so it doesn't look like a stretched oval */
+                border-radius: 20px; 
+                aspect-ratio: auto;
+            }
+        }
+
+        /* --- Large Screen View --- */
+        /* Trigger at 992px */
+        @media screen and (min-width: 992px) {
+            /* Requirement: Set every third figure to take up both columns */
+            
+            figure:last-child {
+                grid-column: auto; /* Reset the tablet specific rule */
+                border-radius: 0;
+            }
+
+            figure {
+                /* Requirement: Remove the border radius from all figures */
+                border-radius: 0; 
+                aspect-ratio: auto; /* Reset aspect ratio */
+                justify-content: flex-start;
+            }
+
+            img {
+                border-radius: 0; /* Reset image radius */
+                width: 100%;
+                height: 250px; /* Fixed height for consistency */
+            }
+
+            /* The 3n selector targets 3, 6, 9, etc. */
+            figure:nth-child(3n) {
+                grid-column: span 2;
+            }
+        }
+
+        /* --- Prefers Reduced Motion --- */
+        @media (prefers-reduced-motion: reduce) {
+            /* Requirement: Remove scroll behavior */
+            html {
+                scroll-behavior: auto;
+            }
+            
+            figure {
+                transition: none;
+            }
+        }
+
+        /* --- Dark Color Scheme --- */
+        /* Requirement: Default is light. Media query for dark. */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+
+            h1 {
+                color: #ffffff;
+            }
+
+            figure {
+                /* Requirement: Change background-color to a dark color */
+                background-color: #1e1e1e;
+                
+                /* Requirement: Change border color to black */
+                border-color: #000000;
+            }
+
+            figcaption p {
+                /* Requirement: Change font color to a lighter (possibly yellow-ish) color */
+                color: #fffacd; /* LemonChiffon - a light yellowish color */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Nature in Focus</h1>
+        <p>A responsive gallery demonstrating CSS Grid and Media Queries.</p>
+    </header>
+
+    <main class="gallery">
+        <!-- Figure 1 -->
+        <figure>
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=400&q=80" alt="Misty mountains in the morning light">
+            <figcaption>
+                <p>The morning mist rolls over the distant hills, creating a serene and mysterious atmosphere perfect for early hikers.</p>
+            </figcaption>
+        </figure>
+
+        <!-- Figure 2 -->
+        <figure>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=400&q=80" alt="Sunlight filtering through a dense green forest">
+            <figcaption>
+                <p>Golden rays of sunlight pierce through the dense canopy, illuminating the ferns on the forest floor.</p>
+            </figcaption>
+        </figure>
+
+        <!-- Figure 3 -->
+        <figure>
+            <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=400&q=80" alt="A vast green valley under a blue sky">
+            <figcaption>
+                <p>The valley stretches out for miles, offering breathtaking views of untouched wilderness and rolling green pastures.</p>
+            </figcaption>
+        </figure>
+
+        <!-- Figure 4 -->
+        <figure>
+            <img src="https://images.unsplash.com/photo-1501854140884-074bf6b243c7?auto=format&fit=crop&w=400&q=80" alt="A lake reflecting the mountains at sunset">
+            <figcaption>
+                <p>As the sun sets, the calm waters of the lake mirror the majestic peaks, doubling the beauty of the landscape.</p>
+            </figcaption>
+        </figure>
+
+        <!-- Figure 5 -->
+        <figure>
+            <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=400&q=80" alt="Rugged mountain peaks covered in snow">
+            <figcaption>
+                <p>High above the treeline, the rugged peaks stand silent and snow-capped against the stark blue sky.</p>
+            </figcaption>
+        </figure>
+
+        <!-- Figure 6 -->
+        <figure>
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=400&q=80" alt="A lonely path winding through the wilderness">
+            <figcaption>
+                <p>This winding path invites travelers to explore the unknown, leading deep into the heart of the wild.</p>
+            </figcaption>
+        </figure>
+    </main>
+
+</body>
+</html>
